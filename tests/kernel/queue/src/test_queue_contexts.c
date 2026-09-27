@@ -878,6 +878,7 @@ ZTEST(queue_api_1cpu, test_queue_append_list_poll_wakeup)
 	zassert_is_null(k_queue_get(&queue, K_NO_WAIT));
 }
 
+#define QUEUE_NUM 10
 /**
  * @brief Verify multiple independent queues operate without interference.
  *
@@ -896,7 +897,6 @@ ZTEST(queue_api_1cpu, test_queue_append_list_poll_wakeup)
  *
  * @see k_queue_init()
  */
-#define QUEUE_NUM 10
 /**
  * @brief Operate on multiple independent queues
  *

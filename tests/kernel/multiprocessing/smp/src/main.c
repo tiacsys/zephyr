@@ -77,11 +77,19 @@ static int curr_cpu(void)
 }
 
 /**
+ * @brief Tests for multiprocessing
+ * @defgroup tests_kernel_multiprocessing Multiprocessing tests
+ * @ingroup all_tests
+ * @{
+ * @}
+ */
+
+/**
  * @brief Symmetric multiprocessing (SMP) tests
  *
  * @defgroup kernel_smp_tests SMP Tests
  *
- * @ingroup all_tests
+ * @ingroup tests_kernel_multiprocessing
  *
  * These tests validate that the kernel schedules threads across all available
  * CPUs, that per-CPU state is reported correctly, and that the SMP-specific

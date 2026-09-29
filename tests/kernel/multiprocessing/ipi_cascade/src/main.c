@@ -211,6 +211,8 @@ void thread2_entry(void *p1, void *p2, void *p3)
  * @see k_thread_cpu_pin()
  * @see k_event_set()
  *
+ * @testid{TSPEC-MP-012}
+ * @draft
  * @verifies ZEP-SRS-34-11
  * @verifies ZEP-SRS-34-18
  */

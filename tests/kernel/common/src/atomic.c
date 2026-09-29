@@ -66,6 +66,8 @@ atomic_t total_atomic;
  * implementation, so passing verifies whichever implementation the
  * platform builds.
  *
+ * @testid{TSPEC-COMMON-001}
+ * @draft
  * @see atomic_cas(), atomic_add(), atomic_sub(),
  * atomic_inc(), atomic_dec(), atomic_get(), atomic_set(),
  * atomic_clear(), atomic_or(), atomic_and(), atomic_xor(),
@@ -354,6 +356,8 @@ void atomic_handler(void *p1, void *p2, void *p3)
  * Expected result:
  * - The shared atomic equals TEST_CYCLE * THREADS_NUM.
  *
+ * @testid{TSPEC-COMMON-002}
+ * @draft
  * @see atomic_inc()
  * @verifies ZEP-SRS-19-1
  * @verifies ZEP-SRS-26-3
@@ -451,6 +455,8 @@ ZTEST(atomic, test_atomic_from_isr)
  * - After each increment the atomic value matches the plain-increment result and
  *   the expected wrapped boundary value.
  *
+ * @testid{TSPEC-COMMON-003}
+ * @draft
  * @see atomic_inc()
  * @verifies ZEP-SRS-19-1
  * @verifies ZEP-SRS-26-1

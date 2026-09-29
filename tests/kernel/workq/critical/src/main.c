@@ -202,6 +202,9 @@ void regression_thread(void *arg1, void *arg2, void *arg3)
  *   submitted by both threads, with time slicing both disabled and enabled.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-001}
+ * @draft
  * @see k_work_queue_start()
  * @see k_work_init()
  * @see k_work_submit_to_queue()

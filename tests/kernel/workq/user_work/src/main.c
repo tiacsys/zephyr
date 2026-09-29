@@ -192,6 +192,9 @@ void *workq_setup(void)
  *
  * @ingroup kernel_workqueue_tests
  * @see K_WORK_USER_DEFINE()
+ *
+ * @testid{TSPEC-WORKQ-002}
+ * @draft
  * @see k_work_user_queue_start()
  * @see k_work_user_init()
  * @see k_work_user_submit_to_queue()

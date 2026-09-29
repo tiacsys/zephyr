@@ -139,6 +139,8 @@ static void t2_fn(void *a, void *b, void *c)
  * @see k_thread_create()
  * @see K_PRIO_COOP()
  *
+ * @testid{TSPEC-MP-021}
+ * @draft
  * @verifies ZEP-SRS-34-1
  * @verifies ZEP-SRS-34-10
  */
@@ -222,6 +224,8 @@ static void child_fn(void *p1, void *p2, void *p3)
  * @see arch_curr_cpu()
  * @see k_thread_create()
  *
+ * @testid{TSPEC-MP-022}
+ * @draft
  * @verifies ZEP-SRS-12-9
  * @verifies ZEP-SRS-34-5
  */
@@ -369,6 +373,8 @@ static void __no_optimization thread_ab_entry(void *p1, void *p2, void *p3)
  * @see k_thread_abort()
  * @see k_thread_join()
  *
+ * @testid{TSPEC-MP-023}
+ * @draft
  * @verifies ZEP-SRS-34-10
  */
 ZTEST(smp, test_smp_coop_switch_in_abort)
@@ -439,6 +445,8 @@ ZTEST(smp, test_smp_coop_switch_in_abort)
  * @see K_PRIO_COOP()
  * @see k_thread_create()
  *
+ * @testid{TSPEC-MP-024}
+ * @draft
  * @verifies ZEP-SRS-34-1
  * @verifies ZEP-SRS-2-14
  */
@@ -500,6 +508,8 @@ ZTEST(smp, test_smp_coop_resched_threads)
  * @see K_PRIO_PREEMPT()
  * @see k_thread_create()
  *
+ * @testid{TSPEC-MP-025}
+ * @draft
  * @verifies ZEP-SRS-34-1
  * @verifies ZEP-SRS-34-10
  * @verifies ZEP-SRS-34-21
@@ -550,6 +560,8 @@ ZTEST(smp, test_smp_preempt_resched_threads)
  *
  * @see k_yield()
  *
+ * @testid{TSPEC-MP-026}
+ * @draft
  * @verifies ZEP-SRS-34-10
  */
 ZTEST(smp, test_smp_yield_threads)
@@ -597,6 +609,8 @@ ZTEST(smp, test_smp_yield_threads)
  *
  * @see k_msleep()
  *
+ * @testid{TSPEC-MP-027}
+ * @draft
  * @verifies ZEP-SRS-34-10
  */
 ZTEST(smp, test_smp_sleep_threads)
@@ -698,6 +712,8 @@ static void check_wokeup_threads(int tnum)
  * @see k_wakeup()
  * @see k_msleep()
  *
+ * @testid{TSPEC-MP-028}
+ * @draft
  * @verifies ZEP-SRS-34-10
  */
 ZTEST(smp, test_smp_wakeup_threads)
@@ -772,6 +788,9 @@ static int _cpu_id;
  * - arch_curr_cpu() returns a valid CPU record in the spawned thread, whose id
  *   differs from the test thread's CPU.
  *
+ *
+ * @testid{TSPEC-MP-029}
+ * @draft
  * @see arch_curr_cpu()
  *
  * @verifies ZEP-SRS-34-6
@@ -820,6 +839,8 @@ ZTEST(smp, test_smp_get_cpu)
  * Expected result:
  * - arch_num_cpus() reports a count within the configured range.
  *
+ * @testid{TSPEC-MP-030}
+ * @draft
  * @see arch_num_cpus()
  *
  * @verifies ZEP-SRS-34-4
@@ -847,6 +868,8 @@ static K_SEM_DEFINE(coherence_sem, 0, 1);
  * skipped on configurations where kernel coherence is not enabled (e.g.
  * cache-coherent architectures).
  *
+ * @testid{TSPEC-MP-031}
+ * @draft
  * @see cache_is_mem_coherent()
  *
  * @verifies ZEP-SRS-34-19
@@ -995,6 +1018,9 @@ void entry_oops(void *p1, void *p2, void *p3)
  * @see k_oops()
  * @see k_sys_fatal_error_handler()
  *
+ *
+ * @testid{TSPEC-MP-032}
+ * @draft
  * @verifies ZEP-SRS-34-1
  */
 ZTEST(smp, test_smp_fatal_error)
@@ -1050,6 +1076,9 @@ static void workq_handler(struct k_work *work)
  * @see k_work_submit()
  * @see k_work_busy_get()
  *
+ *
+ * @testid{TSPEC-MP-033}
+ * @draft
  * @verifies ZEP-SRS-34-10
  */
 ZTEST(smp, test_smp_workq)
@@ -1144,6 +1173,8 @@ static void t2_mutex_lock(void *p1, void *p2, void *p3)
  * @see k_mutex_lock()
  * @see k_mutex_unlock()
  *
+ * @testid{TSPEC-MP-034}
+ * @draft
  * @verifies ZEP-SRS-34-3
  */
 ZTEST(smp, test_smp_release_global_lock)
@@ -1336,6 +1367,9 @@ static int run_concurrency(void *p1, void *p2, void *p3)
  * @see k_sem_take()
  * @see k_mutex_lock()
  *
+ *
+ * @testid{TSPEC-MP-035}
+ * @draft
  * @verifies ZEP-SRS-34-3
  */
 ZTEST(smp, test_smp_inc_concurrency)
@@ -1459,6 +1493,8 @@ static void signal_raise(void *arg0, void *arg1, void *arg2)
  * @see k_poll_signal_raise()
  * @see k_poll_signal_reset()
  *
+ * @testid{TSPEC-MP-036}
+ * @draft
  * @verifies ZEP-SRS-34-10
  */
 ZTEST(smp_stress, test_smp_switch_stress)

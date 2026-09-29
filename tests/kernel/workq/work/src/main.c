@@ -268,6 +268,9 @@ ZTEST(work, test_workq_delayable_define_matches_init)
  * - k_work_submit_to_queue() returns -ENODEV.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-003}
+ * @draft
  * @see k_work_init()
  * @see k_work_busy_get()
  * @see k_work_submit_to_queue()
@@ -411,6 +414,9 @@ ZTEST(work, test_workq_queue_start_config)
  * - k_work_submit_to_queue() returns -EINVAL.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-004}
+ * @draft
  * @see k_work_init()
  * @see k_work_busy_get()
  * @see k_work_submit_to_queue()
@@ -447,6 +453,9 @@ ZTEST(work, test_workq_submit_null_queue)
  *   afterwards reports no busy flags.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-005}
+ * @draft
  * @see k_work_init()
  * @see k_work_busy_get()
  * @see k_work_is_pending()
@@ -506,6 +515,9 @@ ZTEST(work_1cpu, test_workq_1cpu_simple_queue)
  * - The handler runs exactly once after the resume, and the item ends idle.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-006}
+ * @draft
  * @see k_work_submit_to_queue()
  * @see k_work_queue_thread_get()
  * @see k_thread_suspend()
@@ -566,6 +578,9 @@ ZTEST(work_1cpu, test_workq_1cpu_suspend_resume_queue)
  *   the test thread yielding.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-007}
+ * @draft
  * @see k_work_init()
  * @see k_work_busy_get()
  * @see k_work_is_pending()
@@ -627,6 +642,9 @@ ZTEST(work, test_workq_smp_simple_queue)
  *   is blocked, and its handler completes exactly once after the release.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-008}
+ * @draft
  * @see k_work_init()
  * @see k_work_busy_get()
  * @see k_work_submit_to_queue()
@@ -685,6 +703,9 @@ ZTEST(work_1cpu, test_workq_1cpu_sync_queue)
  *   cooperative queue, never on the preemptible one.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-009}
+ * @draft
  * @see k_work_init()
  * @see k_work_submit_to_queue()
  * @verifies ZEP-SRS-38-14
@@ -746,6 +767,9 @@ ZTEST(work_1cpu, test_workq_1cpu_reentrant_queue)
  *   submission order.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-010}
+ * @draft
  * @see k_work_flush()
  * @see k_work_submit_to_queue()
  * @verifies ZEP-SRS-38-15
@@ -804,6 +828,9 @@ ZTEST(work_1cpu, test_workq_1cpu_queued_flush)
  *   handler has completed.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-011}
+ * @draft
  * @see k_work_init()
  * @see k_work_submit_to_queue()
  * @see k_work_busy_get()
@@ -858,6 +885,9 @@ ZTEST(work_1cpu, test_workq_1cpu_running_flush)
  *   item runs the handler immediately rather than after the remaining delay.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-012}
+ * @draft
  * @see k_work_init_delayable()
  * @see k_work_flush_delayable()
  * @see k_work_schedule_for_queue()
@@ -912,6 +942,9 @@ ZTEST(work_1cpu, test_workq_1cpu_delayed_flush)
  * - The cancel returns 0 (nothing still busy) and the handler is never invoked.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-013}
+ * @draft
  * @see k_work_init()
  * @see k_work_submit_to_queue()
  * @see k_work_cancel()
@@ -955,6 +988,9 @@ ZTEST(work_1cpu, test_workq_1cpu_queued_cancel)
  *   and the handler never runs.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-014}
+ * @draft
  * @see k_work_init()
  * @see k_work_cancel_sync()
  * @see k_work_submit_to_queue()
@@ -1003,6 +1039,9 @@ ZTEST(work_1cpu, test_workq_1cpu_queued_cancel_sync)
  * - The cancel returns 0 (nothing still busy) and the handler is never invoked.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-015}
+ * @draft
  * @see k_work_init_delayable()
  * @see k_work_schedule_for_queue()
  * @see k_work_cancel_delayable()
@@ -1047,6 +1086,9 @@ ZTEST(work_1cpu, test_workq_1cpu_delayed_cancel)
  *   and the handler never runs.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-016}
+ * @draft
  * @see k_work_init_delayable()
  * @see k_work_cancel_delayable_sync()
  * @see k_work_schedule_for_queue()
@@ -1099,6 +1141,9 @@ ZTEST(work_1cpu, test_workq_1cpu_delayed_cancel_sync)
  *   handler has completed.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-017}
+ * @draft
  * @see k_work_init_delayable()
  * @see k_work_schedule_for_queue()
  * @see k_work_delayable_busy_get()
@@ -1179,6 +1224,9 @@ static void running_cancel_timer_cb(struct k_timer *timer)
  *   busy flags.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-018}
+ * @draft
  * @see k_work_init()
  * @see k_work_submit_to_queue()
  * @see k_work_cancel()
@@ -1269,6 +1317,9 @@ ZTEST(work_1cpu, test_workq_1cpu_running_cancel)
  *   flags set.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-019}
+ * @draft
  * @see k_work_cancel_sync()
  * @see k_work_busy_get()
  * @verifies ZEP-SRS-38-18
@@ -1449,6 +1500,9 @@ ZTEST(work_1cpu, test_workq_1cpu_running_cancel_sync_multi)
  *   synchronous cancel completes the item reports no busy flags.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-020}
+ * @draft
  * @see k_work_cancel()
  * @see k_work_cancel_sync()
  * @see k_work_busy_get()
@@ -1510,6 +1564,9 @@ ZTEST(work, test_workq_smp_running_cancel)
  * - The drain returns 0, meaning nothing was pending.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-021}
+ * @draft
  * @see k_work_queue_drain()
  * @verifies ZEP-SRS-38-5
  */
@@ -1556,6 +1613,9 @@ static void drain_wait_timer_cb(struct k_timer *timer)
  *   -EBUSY.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-022}
+ * @draft
  * @see k_work_init()
  * @see k_work_submit_to_queue()
  * @see k_work_queue_drain()
@@ -1624,6 +1684,9 @@ ZTEST(work_1cpu, test_workq_1cpu_drain_wait)
  *   and completes once the queue is unplugged.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-023}
+ * @draft
  * @see k_work_init()
  * @see k_work_submit_to_queue()
  * @see k_work_queue_drain()
@@ -1707,6 +1770,9 @@ ZTEST(work_1cpu, test_workq_1cpu_plugged_drain)
  *   requested delay and within the accepted tolerance, and the item ends idle.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-024}
+ * @draft
  * @see k_work_init_delayable()
  * @see k_work_busy_get()
  * @see k_work_schedule_for_queue()
@@ -1808,6 +1874,9 @@ static void handle_1cpu_basic_schedule_running(struct k_work *work)
  *   on the same queue.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-025}
+ * @draft
  * @see k_work_init_delayable()
  * @see k_work_schedule_for_queue()
  * @verifies ZEP-SRS-38-23
@@ -1865,6 +1934,9 @@ ZTEST(work_1cpu, test_workq_1cpu_basic_schedule_running)
  *   handler runs once and leaves the item idle.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-026}
+ * @draft
  * @see k_work_init_delayable()
  * @see k_work_busy_get()
  * @see k_work_schedule_for_queue()
@@ -1928,6 +2000,9 @@ ZTEST(work_1cpu, test_workq_1cpu_immed_schedule)
  *   within the accepted tolerance.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-027}
+ * @draft
  * @see k_work_init_delayable()
  * @see k_work_busy_get()
  * @see k_work_reschedule_for_queue()
@@ -2003,6 +2078,9 @@ ZTEST(work_1cpu, test_workq_1cpu_basic_reschedule)
  *   runs after the requested delay within the expected tolerance.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-028}
+ * @draft
  * @see k_work_reschedule_for_queue()
  * @see k_work_init_delayable()
  * @verifies ZEP-SRS-38-23
@@ -2161,6 +2239,9 @@ static bool try_queue_no_yield(struct k_work_q *wq)
  * @ingroup kernel_workqueue_tests
  * @see k_work_submit_to_queue()
  * @see k_work_schedule_for_queue()
+ *
+ * @testid{TSPEC-WORKQ-029}
+ * @draft
  * @verifies ZEP-SRS-38-44
  */
 ZTEST(work_1cpu, test_workq_1cpu_queue_no_yield)
@@ -2191,6 +2272,9 @@ ZTEST(work_1cpu, test_workq_1cpu_queue_no_yield)
  *   ends idle.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-030}
+ * @draft
  * @see k_work_init()
  * @see k_work_busy_get()
  * @see k_work_submit()
@@ -2247,6 +2331,9 @@ ZTEST(work_1cpu, test_workq_1cpu_system_queue)
  *   queue after at least the requested delay and within the tolerance.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-031}
+ * @draft
  * @see k_work_init_delayable()
  * @see k_work_delayable_busy_get()
  * @see k_work_schedule()
@@ -2316,6 +2403,9 @@ ZTEST(work_1cpu, test_workq_1cpu_system_schedule)
  *   the accepted tolerance.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-032}
+ * @draft
  * @see k_work_init_delayable()
  * @see k_work_delayable_busy_get()
  * @see k_work_reschedule()
@@ -2415,6 +2505,9 @@ static void order_handler(struct k_work *work)
  * - The recorded identities are in submission order.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-034}
+ * @draft
  * @see k_work_queue_start()
  * @see k_work_init()
  * @see k_work_submit_to_queue()
@@ -2516,6 +2609,9 @@ static void yield_w1_handler(struct k_work *work)
  *   items.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-035}
+ * @draft
  * @see k_work_queue_start()
  * @see k_work_init()
  * @see k_work_submit_to_queue()

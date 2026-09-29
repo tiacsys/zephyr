@@ -79,6 +79,8 @@ FUNC_NORETURN void cpu_fn(void *arg)
  * - Every non-boot CPU runs the supplied function with the expected argument
  *   and reports itself running within the timeout.
  *
+ * @testid{TSPEC-MP-020}
+ * @draft
  * @see arch_cpu_start()
  * @verifies ZEP-SRS-34-7
  * @verifies ZEP-SRS-34-8

@@ -290,6 +290,8 @@ void busy_threads_priority_set(int priority, int delta)
  *
  * @see arch_sched_broadcast_ipi()
  *
+ * @testid{TSPEC-MP-013}
+ * @draft
  * @verifies ZEP-SRS-34-11
  */
 ZTEST(ipi, test_ipi_broadcast_reaches_all_cpus)
@@ -353,6 +355,8 @@ ZTEST(ipi, test_ipi_broadcast_reaches_all_cpus)
  *
  * @see arch_sched_directed_ipi()
  *
+ * @testid{TSPEC-MP-014}
+ * @draft
  * @verifies ZEP-SRS-34-17
  */
 ZTEST(ipi, test_ipi_directed_reaches_target_cpu)
@@ -703,6 +707,8 @@ ZTEST(ipi, test_ipi_metairq_displaced_wake_sends_one)
  * @see k_sem_give()
  * @see z_is_thread_ready()
  *
+ * @testid{TSPEC-MP-015}
+ * @draft
  * @verifies ZEP-SRS-34-16
  */
 ZTEST(ipi, test_ipi_low_thread_wake_sends_none)
@@ -774,6 +780,8 @@ ZTEST(ipi, test_ipi_low_thread_wake_sends_none)
  * @see k_sem_give()
  * @see z_is_thread_ready()
  *
+ * @testid{TSPEC-MP-016}
+ * @draft
  * @verifies ZEP-SRS-34-16
  */
 ZTEST(ipi, test_ipi_high_thread_wake_sends_all)
@@ -854,6 +862,8 @@ ZTEST(ipi, test_ipi_high_thread_wake_sends_all)
  *
  * @see k_thread_priority_set()
  *
+ * @testid{TSPEC-MP-017}
+ * @draft
  * @verifies ZEP-SRS-34-16
  * @verifies ZEP-SRS-34-17
  */
@@ -933,6 +943,8 @@ ZTEST(ipi, test_ipi_priority_set_lower_sends)
  * @see k_sem_give()
  * @see K_PRIO_COOP()
  *
+ * @testid{TSPEC-MP-018}
+ * @draft
  * @verifies ZEP-SRS-34-16
  */
 ZTEST(ipi, test_ipi_coop_cpus_receive_none)

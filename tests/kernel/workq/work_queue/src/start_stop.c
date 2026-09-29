@@ -43,6 +43,9 @@ static void work_handler(struct k_work *work)
  *   submitting to the stopped queue returns -ENODEV.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-050}
+ * @draft
  * @see k_work_queue_start()
  * @see k_work_queue_stop()
  * @see k_work_queue_drain()
@@ -101,6 +104,9 @@ ZTEST(workqueue_api, test_workq_start_stop)
  * - k_work_queue_stop() returns -ENOTSUP.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-051}
+ * @draft
  * @see k_work_queue_start()
  * @see k_work_queue_stop()
  * @verifies ZEP-SRS-38-8
@@ -167,6 +173,9 @@ static void run_q_main(void *workq_ptr, void *sem_ptr, void *p3)
  *   returns -ENODEV, and the server thread releases its completion semaphore.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-052}
+ * @draft
  * @see k_work_queue_run()
  * @see k_work_queue_stop()
  * @see k_work_queue_drain()
@@ -233,6 +242,9 @@ ZTEST(workqueue_api, test_workq_run_stop)
  *   k_work_queue_start().
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-053}
+ * @draft
  * @see k_work_queue_start()
  * @see k_work_queue_thread_get()
  * @verifies ZEP-SRS-38-2
@@ -279,6 +291,9 @@ static void remaining_noop_handler(struct k_work *work)
  *   longer than the requested delay, and a cancelled item reports 0 again.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-054}
+ * @draft
  * @see k_work_schedule()
  * @see k_work_delayable_remaining_get()
  * @see k_work_cancel_delayable()

@@ -65,6 +65,8 @@ static void attrs_get(struct k_msgq *q)
  * - The used and free counts report empty, full, then empty as messages are
  *   added and removed, through the attributes and the direct getters alike.
  *
+ * @testid{TSPEC-MSGQ-001}
+ * @draft
  * @see k_msgq_get_attrs()
  * @see k_msgq_num_used_get()
  * @see k_msgq_num_free_get()
@@ -96,6 +98,8 @@ ZTEST(msgq_api, test_msgq_attrs_get)
  * Expected result:
  * - The used and free counts are reported correctly from user mode.
  *
+ * @testid{TSPEC-MSGQ-002}
+ * @draft
  * @see k_msgq_get_attrs()
  * @see k_msgq_num_used_get()
  * @see k_msgq_num_free_get()

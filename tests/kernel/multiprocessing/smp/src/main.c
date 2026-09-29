@@ -930,6 +930,8 @@ void z_trace_sched_ipi(void)
  * - The scheduler IPI handler runs at least once on another CPU in every
  *   iteration.
  *
+ * @testid{TSPEC-MP-042}
+ * @draft
  * @see arch_sched_broadcast_ipi()
  * @see z_trace_sched_ipi()
  *

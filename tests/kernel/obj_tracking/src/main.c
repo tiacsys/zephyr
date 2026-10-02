@@ -60,6 +60,31 @@ static void check_tracked(uint32_t type_id, struct k_obj_core *obj_core, bool tr
 		      "%s %stracked", name, tracked ? "not " : "");
 }
 
+/**
+ * @brief Verify that the object cores track the static kernel objects only, and
+ * that a second init of a static object changes nothing.
+ *
+ * @details
+ * The test uses k_timer, k_mem_slab, k_sem, k_mutex, k_stack, k_msgq, k_mbox,
+ * k_pipe, k_queue and k_event. For each type, one object is static and one
+ * object is local to the test.
+ *
+ * Test steps:
+ * - Initialize the local objects with their init functions.
+ * - Walk the object core list of the timer, semaphore and queue types with
+ *   k_obj_type_walk_locked(). Look for the local objects.
+ * - Walk the object core list of each type. Look for its static object.
+ * - Count the event objects. Initialize the static event double_init_event_s
+ *   again with k_event_init(). Count the event objects again.
+ *
+ * Expected result:
+ * - The lists do not contain the local objects.
+ * - Each list contains the static object of its type.
+ * - The number of event objects does not change, and double_init_event_s is
+ *   still in the list.
+ *
+ * @see k_obj_type_find(), k_obj_type_walk_locked(), k_event_init()
+ */
 ZTEST(obj_tracking, test_obj_tracking_coherence)
 {
 	struct k_timer timer;

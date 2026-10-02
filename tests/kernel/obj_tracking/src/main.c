@@ -83,6 +83,8 @@ static void check_tracked(uint32_t type_id, struct k_obj_core *obj_core, bool tr
  * - The number of event objects does not change, and double_init_event_s is
  *   still in the list.
  *
+ * @testid{TSPEC-OBJTRACK-001}
+ * @draft
  * @see k_obj_type_find(), k_obj_type_walk_locked(), k_event_init()
  */
 ZTEST(obj_tracking, test_obj_tracking_coherence)

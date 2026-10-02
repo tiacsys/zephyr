@@ -461,6 +461,8 @@ void *multi_heap_choice(struct sys_multi_heap *mheap, void *cfg,
  *
  * @ingroup k_heap_api_tests
  *
+ * @testid{TSPEC-MULTIHEAP-010}
+ * @draft
  * @see sys_multi_heap_init(), sys_multi_heap_add_heap(),
  * sys_multi_heap_alloc(), sys_multi_heap_aligned_alloc(),
  * sys_multi_heap_get_heap(), sys_multi_heap_realloc(), sys_multi_heap_free()

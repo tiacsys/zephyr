@@ -422,22 +422,48 @@ void *multi_heap_choice(struct sys_multi_heap *mheap, void *cfg,
 }
 
 /**
- * @brief Verify heap group creation, allocation routing and reallocation.
+ * @brief Verify that a multi-heap allocates from the heap that the choice
+ * function selects, and that realloc, aligned alloc and free work.
  *
  * @details
- * Builds a heap group from several heaps, each added with its backing
- * memory as user data. Allocations carry the serving heap's index as the
- * per-allocation configuration, and the choice function must route each
- * one to that heap: every block is checked to land in the right memory,
- * and the group record looked up from the block reports the serving heap
- * and its user data. Freed blocks return to their heap and can be
- * allocated again, reallocation keeps the block contents, and an aligned
- * allocation honors the requested alignment.
+ * The multi-heap has N_MULTI_HEAPS heaps of MHEAP_BYTES each. The user data of
+ * each heap is its memory. The choice function multi_heap_choice() uses the
+ * configuration argument as the index of the heap.
+ *
+ * Test steps:
+ * - Initialize the multi-heap with sys_multi_heap_init().
+ * - Add N_MULTI_HEAPS heaps with sys_multi_heap_add_heap().
+ * - From each heap, allocate half of the heap. Get the heap record of the block
+ *   with sys_multi_heap_get_heap(). Then realloc the block to the same size.
+ * - From each heap, allocate half of the heap again.
+ * - Free all blocks with sys_multi_heap_free().
+ * - From each heap, allocate a quarter of the heap with
+ *   sys_multi_heap_aligned_alloc() and the alignment 16. Then free the block.
+ * - From each heap, allocate half of the heap. Fill the first quarter of the
+ *   block with a pattern. Then realloc the block to a quarter of the heap.
+ * - From each heap, allocate a quarter of the heap.
+ * - Call sys_multi_heap_realloc() with the size 0. Then call it with a NULL
+ *   pointer.
+ *
+ * Expected result:
+ * - Each first allocation is not NULL and is inside the memory of the selected
+ *   heap. Its heap record names this heap and its user data.
+ * - A realloc to the same or a smaller size returns the same pointer.
+ * - The second allocation of half a heap returns NULL.
+ * - Each aligned block is not NULL, is aligned to 16 and is inside the memory
+ *   of the selected heap.
+ * - After the free, the allocations of half a heap succeed again.
+ * - The smaller realloc keeps the pattern.
+ * - The quarter allocation is inside the space that the smaller realloc
+ *   released.
+ * - The realloc with the size 0 returns NULL. The realloc with a NULL pointer
+ *   returns a block that is not NULL.
  *
  * @ingroup k_heap_api_tests
- * @see sys_multi_heap_init()
- * @see sys_multi_heap_add_heap()
- * @see sys_multi_heap_aligned_alloc()
+ *
+ * @see sys_multi_heap_init(), sys_multi_heap_add_heap(),
+ * sys_multi_heap_alloc(), sys_multi_heap_aligned_alloc(),
+ * sys_multi_heap_get_heap(), sys_multi_heap_realloc(), sys_multi_heap_free()
  * @verifies ZEP-SRS-9-30
  * @verifies ZEP-SRS-9-31
  * @verifies ZEP-SRS-9-32

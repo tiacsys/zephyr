@@ -75,6 +75,9 @@ static void removed_part_write(void *p1, void *p2, void *p3)
  * so this test is limited to those.
  *
  * @ingroup kernel_memprotect_tests
+ *
+ * @testid{TSPEC-MEMPROT-190}
+ * @draft
  */
 ZTEST(userspace, test_domain_remove_partition_started_thread)
 {
@@ -139,6 +142,9 @@ static void hole_part_write(void *p1, void *p2, void *p3)
  * defect 2).
  *
  * @ingroup kernel_memprotect_tests
+ *
+ * @testid{TSPEC-MEMPROT-191}
+ * @draft
  */
 ZTEST(userspace, test_domain_remove_partition_hole_skip)
 {

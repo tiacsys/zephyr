@@ -29,6 +29,8 @@
  * Expected result:
  * - The value is at least 1 and at most CONFIG_MP_MAX_NUM_CPUS.
  *
+ * @testid{TSPEC-ARCHCOMMON-062}
+ * @draft
  * @see arch_num_cpus()
  */
 ZTEST(arch_cpu_id, test_arch_num_cpus_within_configured_range)
@@ -56,6 +58,8 @@ ZTEST(arch_cpu_id, test_arch_num_cpus_within_configured_range)
  * Expected result:
  * - Both reads return the same value.
  *
+ * @testid{TSPEC-ARCHCOMMON-063}
+ * @draft
  * @see arch_proc_id()
  */
 ZTEST(arch_cpu_id, test_arch_proc_id_stable_with_interrupts_locked)
@@ -92,6 +96,8 @@ static void read_proc_id_in_isr(const void *param)
  * Expected result:
  * - The handler ran in ISR context and read the same value as the thread.
  *
+ * @testid{TSPEC-ARCHCOMMON-064}
+ * @draft
  * @see arch_proc_id()
  * @see irq_offload()
  */
@@ -166,6 +172,8 @@ static void sample_all_cpus(struct cpu_sample *samples, unsigned int num_cpus)
  * Expected result:
  * - The thread pinned to CPU n read id n.
  *
+ * @testid{TSPEC-ARCHCOMMON-065}
+ * @draft
  * @see arch_curr_cpu()
  * @see k_thread_cpu_pin()
  */
@@ -197,6 +205,8 @@ ZTEST(arch_cpu_id_smp, test_arch_curr_cpu_matches_pinned_cpu)
  * Expected result:
  * - Every CPU reported a different ID.
  *
+ * @testid{TSPEC-ARCHCOMMON-066}
+ * @draft
  * @see arch_proc_id()
  * @see k_thread_cpu_pin()
  */

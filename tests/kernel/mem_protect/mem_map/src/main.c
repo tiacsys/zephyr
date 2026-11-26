@@ -511,6 +511,8 @@ static void map_one_page(uint8_t *virt, uintptr_t phys)
  * Expected result:
  * - Each page still maps to the same frame and holds its pattern.
  *
+ * @testid{TSPEC-MEMPROT-182}
+ * @draft
  * @see k_mem_update_flags()
  */
 ZTEST(mem_map_api, test_k_mem_update_flags_noncontig)

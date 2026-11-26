@@ -887,6 +887,8 @@ ZTEST_USER(timer_api, test_timer_remaining)
  *
  * @ingroup kernel_timer_tests
  *
+ * @testid{TSPEC-TIMER-040}
+ * @draft
  * @see k_timer_remaining_ticks()
  */
 ZTEST(timer_api, test_timer_remaining_overdue)

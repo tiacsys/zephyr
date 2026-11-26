@@ -424,6 +424,8 @@ ZTEST(ipi, test_ipi_directed_reaches_target_cpu)
  * - The woken thread ran on a CPU other than the current one, and exactly one
  *   CPU other than the current one received an IPI.
  *
+ * @testid{TSPEC-MP-047}
+ * @draft
  * @see k_sem_give()
  */
 ZTEST(ipi, test_ipi_idle_cpu_wake_sends_one)
@@ -498,6 +500,8 @@ ZTEST(ipi, test_ipi_idle_cpu_wake_sends_one)
  * - The rebind succeeds and the following call for the first thread returns
  *   an empty mask.
  *
+ * @testid{TSPEC-MP-048}
+ * @draft
  * @see ipi_mask_create()
  * @see ipi_idle_thread_unreserve()
  * @see ipi_idle_thread_rebind()
@@ -605,6 +609,8 @@ ZTEST(ipi, test_ipi_idle_reservation_unique_and_rebound)
  * - The waker resumed on a different CPU.
  * - Exactly one CPU other than the MetaIRQ's received an IPI.
  *
+ * @testid{TSPEC-MP-049}
+ * @draft
  * @see k_sem_give()
  * @see K_HIGHEST_THREAD_PRIO
  */

@@ -196,6 +196,9 @@ static void check_results(int num_tests)
  *   submission order.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-061}
+ * @draft
  * @see k_work_init_delayable()
  * @see k_work_schedule()
  * @verifies ZEP-SRS-38-21
@@ -1187,6 +1190,9 @@ static void sem_poll_thread_main(void *p1, void *p2, void *p3)
  *   that order.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-062}
+ * @draft
  * @see k_work_poll_submit_to_queue()
  * @see k_poll()
  */

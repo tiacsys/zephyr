@@ -65,6 +65,8 @@ SYS_INIT(record_smp, SMP, 0);
  * - All initialization levels completed, in order, before the
  *   application entry point ran.
  *
+ * @testid{TSPEC-COMMON-078}
+ * @draft
  * @see SYS_INIT()
  * @see INIT_LEVEL_ORD()
  * @verifies ZEP-SRS-12-8

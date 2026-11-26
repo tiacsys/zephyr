@@ -261,6 +261,8 @@ ZTEST(object_validation, test_kobj_freed_when_unreferenced)
  * Expected result:
  * - The object is released, and freeing the buffer is not a double free.
  *
+ * @testid{TSPEC-MEMPROT-183}
+ * @draft
  * @see k_object_alloc()
  * @see k_object_access_revoke()
  */

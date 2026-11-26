@@ -304,6 +304,8 @@ static void *cpu_deferred_start_setup(void)
  * - Threads pinned to any other secondary CPU did run, as the kernel
  *   started those CPUs at boot.
  *
+ * @testid{TSPEC-MP-043}
+ * @draft
  * @see k_thread_cpu_pin()
  */
 ZTEST_F(cpu_deferred_start, test_cpu_deferred_start_boot_topology)
@@ -341,6 +343,8 @@ ZTEST_F(cpu_deferred_start, test_cpu_deferred_start_boot_topology)
  * Expected result:
  * - The pinned thread runs, so the CPU started and is scheduling threads.
  *
+ * @testid{TSPEC-MP-044}
+ * @draft
  * @see k_smp_cpu_start()
  *
  * @verifies ZEP-SRS-34-7
@@ -392,6 +396,8 @@ ZTEST(cpu_deferred_start, test_cpu_deferred_start_runtime_bringup)
  * - The pinned thread runs while the spinning thread never yields, so the
  *   CPU was signalled with an IPI.
  *
+ * @testid{TSPEC-MP-045}
+ * @draft
  * @see k_smp_cpu_start()
  */
 ZTEST(cpu_deferred_start, test_cpu_deferred_start_ipi_ready)
@@ -439,6 +445,8 @@ ZTEST(cpu_deferred_start, test_cpu_deferred_start_ipi_ready)
  * - The pinned thread runs only after the CPU is started, and the
  *   initialization function was invoked on that CPU with the given argument.
  *
+ * @testid{TSPEC-MP-046}
+ * @draft
  * @see k_smp_cpu_start()
  *
  * @verifies ZEP-SRS-34-7

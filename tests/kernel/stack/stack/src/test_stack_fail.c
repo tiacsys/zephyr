@@ -108,6 +108,8 @@ ZTEST(stack_fail, test_stack_push_full)
  * over a caller buffer without cleanup() first must clear that flag,
  * otherwise cleanup() would k_free() the static buffer.
  *
+ * @testid{TSPEC-STACK-024}
+ * @draft
  * @see k_stack_alloc_init(), k_stack_init(), k_stack_cleanup()
  */
 ZTEST(stack_fail, test_stack_init_clears_alloc)

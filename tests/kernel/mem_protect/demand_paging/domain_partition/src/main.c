@@ -46,6 +46,9 @@ static void domain_thread_entry(void *p1, void *p2, void *p3)
  * frame and answer without faulting at all.
  *
  * @ingroup kernel_memprotect_tests
+ *
+ * @testid{TSPEC-MEMPROT-179}
+ * @draft
  */
 ZTEST(demand_paging_domain, test_partition_over_paged_out_page)
 {

@@ -398,6 +398,8 @@ ZTEST(threads_scheduling, test_lock_preemptible)
  * in effect: newly spawned higher- and equal-priority preemptible
  * threads must not run until the thread unlocks the scheduler.
  *
+ * @testid{TSPEC-SCHED-036}
+ * @draft
  * @see k_sched_lock(), k_sched_unlock()
  *
  * @ingroup tests_kernel_sched

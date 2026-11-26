@@ -205,6 +205,9 @@ static void delay_handler(struct k_work *work)
  * - The statically defined and run-time initialized items are identical.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-056}
+ * @draft
  * @see K_WORK_DEFINE()
  * @see k_work_init()
  * @verifies ZEP-SRS-38-34
@@ -238,6 +241,9 @@ ZTEST(work, test_workq_work_define_matches_init)
  * - The statically defined and run-time initialized items are identical.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-057}
+ * @draft
  * @see K_WORK_DELAYABLE_DEFINE()
  * @see k_work_init_delayable()
  * @verifies ZEP-SRS-38-35
@@ -359,6 +365,9 @@ static void start_test_queues(void)
  *   started with a NULL name has an empty thread name.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-058}
+ * @draft
  * @see k_work_queue_init()
  * @see k_work_queue_start()
  * @see k_thread_name_get()
@@ -1432,6 +1441,9 @@ static void cancel_sync_thread(void *p1, void *p2, void *p3)
  *   ran once, and the work item is idle. A hang on either join is a failure.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-059}
+ * @draft
  * @see k_work_cancel_sync()
  */
 ZTEST(work_1cpu, test_workq_1cpu_running_cancel_sync_multi)
@@ -2691,6 +2703,9 @@ static K_THREAD_STACK_DEFINE(stop_tmo_stack, STACK_SIZE);
  * - The subsequent unbounded stop returns 0 once the queue thread exits.
  *
  * @ingroup kernel_workqueue_tests
+ *
+ * @testid{TSPEC-WORKQ-060}
+ * @draft
  * @see k_work_queue_stop()
  * @verifies ZEP-SRS-38-45
  * @verifies ZEP-SRS-38-53

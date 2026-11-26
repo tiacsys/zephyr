@@ -443,6 +443,8 @@ static void early_wake_usleep_entry(void *p1, void *p2, void *p3)
  *   10000000 us, i.e. it reports the time that was still remaining in
  *   microseconds.
  *
+ * @testid{TSPEC-SLEEP-006}
+ * @draft
  * @see k_usleep()
  * @see k_wakeup()
  * @verifies ZEP-SRS-28-15

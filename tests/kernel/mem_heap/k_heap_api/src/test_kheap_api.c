@@ -338,6 +338,8 @@ ZTEST(k_heap_api, test_k_heap_alloc_pending_null)
  *
  * @ingroup k_heap_api_tests
  *
+ * @testid{TSPEC-HEAP-016}
+ * @draft
  * @see k_heap_alloc()
  */
 ZTEST(k_heap_api, test_k_heap_alloc_pending_deadline)
@@ -535,6 +537,8 @@ ZTEST(k_heap_api, test_k_heap_realloc_zero)
  *
  * @details The block is freed once and the call returns without waiting.
  *
+ * @testid{TSPEC-HEAP-017}
+ * @draft
  * @see k_heap_realloc()
  */
 ZTEST(k_heap_api, test_k_heap_realloc_zero_timeout)
@@ -563,6 +567,8 @@ ZTEST(k_heap_api, test_k_heap_realloc_zero_timeout)
  *
  * @ingroup k_heap_api_tests
  *
+ * @testid{TSPEC-HEAP-018}
+ * @draft
  * @see k_heap_realloc()
  */
 ZTEST(k_heap_api, test_k_heap_realloc_zero_wakes_waiter)
@@ -593,6 +599,8 @@ ZTEST(k_heap_api, test_k_heap_realloc_zero_wakes_waiter)
  *
  * @ingroup k_heap_api_tests
  *
+ * @testid{TSPEC-HEAP-019}
+ * @draft
  * @see k_heap_realloc()
  */
 ZTEST(k_heap_api, test_k_heap_realloc_shrink_wakes_waiter)
@@ -622,6 +630,8 @@ ZTEST(k_heap_api, test_k_heap_realloc_shrink_wakes_waiter)
  * @details The block moves to the free tail of the heap, and its old place
  * joins the free block before it, which is then large enough for the waiter.
  *
+ * @testid{TSPEC-HEAP-020}
+ * @draft
  * @see k_heap_realloc()
  */
 ZTEST(k_heap_api, test_k_heap_realloc_move_wakes_waiter)

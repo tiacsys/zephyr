@@ -598,6 +598,8 @@ static int fakedeferdriver_retry_deinit(const struct device *dev)
  * initialized again, that the recorded error is cleared once it succeeds,
  * and that it can then go through a de-initialization cycle.
  *
+ * @testid{TSPEC-DEVICE-027}
+ * @draft
  * @see device_init
  * @see device_deinit
  * @see device_is_ready
@@ -871,6 +873,8 @@ ZTEST_USER(device, test_deferred_init_user)
  * @details Verify that device_is_ready(NULL) returns false from a user
  * thread instead of faulting in the syscall verifier.
  *
+ * @testid{TSPEC-DEVICE-028}
+ * @draft
  * @see device_is_ready
  * @ingroup kernel_device_tests
  * @verifies ZEP-SRS-14-24
@@ -931,6 +935,8 @@ DEVICE_DEINIT_DEFINE(dummy_deinit_fail, "dummy_deinit_fail", NULL, dummy_failing
  * function's error and the device stays in the ready state, and that a
  * later successful de-initialization takes it out of that state.
  *
+ * @testid{TSPEC-DEVICE-029}
+ * @draft
  * @see device_deinit
  * @ingroup kernel_device_tests
  * @verifies ZEP-SRS-14-28
@@ -964,6 +970,8 @@ ZTEST(device, test_deinit_failure_keeps_ready)
  * them, and the arbitrary-device macro must return no reference for a
  * compatible without an enabled device.
  *
+ * @testid{TSPEC-DEVICE-030}
+ * @draft
  * @see DEVICE_DT_GET_ANY
  * @see DEVICE_DT_GET_ONE
  * @ingroup kernel_device_tests

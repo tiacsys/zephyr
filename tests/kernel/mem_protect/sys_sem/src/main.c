@@ -918,6 +918,9 @@ ZTEST_USER(sys_sem_1cpu, test_sys_sem_multiple_threads_wait)
 
 /**
  * @brief Verify a wakeup without a token does not restart the timeout.
+ *
+ * @testid{TSPEC-MEMPROT-185}
+ * @draft
  */
 ZTEST_USER(sys_sem_1cpu, test_sys_sem_take_timeout_after_wakeup)
 {
@@ -997,6 +1000,9 @@ static void check_timeout_under_contention(enum retry_timeout_type type)
 
 /**
  * @brief Verify repeated wakeups cannot extend a relative timeout past its deadline.
+ *
+ * @testid{TSPEC-MEMPROT-186}
+ * @draft
  */
 ZTEST_USER(sys_sem_1cpu, test_sys_sem_take_timeout_under_contention)
 {
@@ -1005,6 +1011,9 @@ ZTEST_USER(sys_sem_1cpu, test_sys_sem_take_timeout_under_contention)
 
 /**
  * @brief Verify repeated wakeups cannot extend an absolute timeout past its deadline.
+ *
+ * @testid{TSPEC-MEMPROT-187}
+ * @draft
  */
 ZTEST_USER(sys_sem_1cpu, test_sys_sem_take_absolute_timeout_under_contention)
 {
@@ -1013,6 +1022,9 @@ ZTEST_USER(sys_sem_1cpu, test_sys_sem_take_absolute_timeout_under_contention)
 
 /**
  * @brief Verify a no-wait take cannot keep retrying under repeated wakeups.
+ *
+ * @testid{TSPEC-MEMPROT-188}
+ * @draft
  */
 ZTEST_USER(sys_sem_1cpu, test_sys_sem_take_no_wait_under_contention)
 {

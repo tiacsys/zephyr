@@ -303,6 +303,8 @@ ZTEST(timeout_churn, test_timeout_churn_near_tick_arms)
  * Expected result:
  * - The timer fires within SWEEP_FIRE_BOUND_MS.
  *
+ * @testid{TSPEC-TIMER-038}
+ * @draft
  * @see k_timer_start()
  * @see k_timer_status_sync()
  * @see k_busy_wait()
@@ -337,6 +339,8 @@ ZTEST(timeout_churn, test_timeout_churn_overdue_rearm)
  * Expected result:
  * - The timer expires within SWEEP_FIRE_BOUND_MS.
  *
+ * @testid{TSPEC-TIMER-039}
+ * @draft
  * @see k_timer_start()
  * @see k_timer_stop()
  * @see k_busy_wait()

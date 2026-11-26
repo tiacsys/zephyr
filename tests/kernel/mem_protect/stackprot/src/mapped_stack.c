@@ -250,6 +250,9 @@ ZTEST(stackprot_mapped_stack, test_stackprot_guard_page_rear_user)
  * exhausted.
  *
  * @ingroup kernel_memprotect_tests
+ *
+ * @testid{TSPEC-MEMPROT-184}
+ * @draft
  */
 ZTEST(stackprot_mapped_stack, test_mapped_stack_abort_reuse)
 {

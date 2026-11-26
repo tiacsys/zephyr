@@ -414,6 +414,8 @@ static void atomic_isr_handler(const void *param)
  * Expected result:
  * - The shared atomic equals twice the loop count.
  *
+ * @testid{TSPEC-COMMON-077}
+ * @draft
  * @see atomic_inc()
  * @see irq_offload()
  * @verifies ZEP-SRS-26-40

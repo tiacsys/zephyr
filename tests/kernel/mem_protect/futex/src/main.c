@@ -588,6 +588,8 @@ ZTEST(futex, test_futex_multiple_threads_wait_wake)
  * Expected result:
  * - Waiters resume in the correct order.
  *
+ * @testid{TSPEC-MEMPROT-181}
+ * @draft
  * @see k_futex_wake()
  * @see k_futex_wait()
  */

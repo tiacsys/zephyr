@@ -244,6 +244,8 @@ ZTEST_USER(mutex_api_error, test_mutex_unlock_invalid_obj)
  *
  * @ingroup kernel_mutex_tests
  *
+ * @testid{TSPEC-MUTEX-039}
+ * @draft
  * @see k_mutex_init()
  */
 ZTEST_USER(mutex_api_error, test_mutex_reinit_locked)

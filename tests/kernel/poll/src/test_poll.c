@@ -1017,6 +1017,9 @@ static void sem_reset_poll_reset_then_give_thread(void *p1, void *p2, void *p3)
  * as available to a thread waiting in k_poll().
  *
  * @ingroup kernel_poll_tests
+ *
+ * @testid{TSPEC-POLL-024}
+ * @draft
  */
 ZTEST(poll_api, test_poll_sem_reset_single_waiter)
 {
@@ -1053,6 +1056,9 @@ ZTEST(poll_api, test_poll_sem_reset_single_waiter)
  * their poll timeouts expire.
  *
  * @ingroup kernel_poll_tests
+ *
+ * @testid{TSPEC-POLL-025}
+ * @draft
  */
 ZTEST(poll_api, test_poll_sem_reset_multiple_waiters)
 {
@@ -1098,6 +1104,8 @@ ZTEST(poll_api, test_poll_sem_reset_multiple_waiters)
  *
  * @ingroup kernel_poll_tests
  *
+ * @testid{TSPEC-POLL-026}
+ * @draft
  * @see k_sem_reset(), k_sem_give(), k_poll()
  */
 ZTEST(poll_api, test_poll_sem_reset_then_give)
@@ -1415,6 +1423,8 @@ ZTEST(poll_api, test_poll_signal_persist)
  * k_poll() must do the same rather than wait forever. After leftover data is
  * drained, a closed pipe stays readable so a poll loop can observe the hangup.
  *
+ * @testid{TSPEC-POLL-027}
+ * @draft
  * @see k_poll(), k_pipe_close(), k_pipe_read()
  */
 ZTEST_USER(poll_api, test_poll_pipe_closed)
@@ -1480,6 +1490,8 @@ static void poll_pipe_close_helper(void *p1, void *p2, void *p3)
  * priority thread. The poller must wake with PIPE_DATA_AVAILABLE so it can
  * read and observe -EPIPE, matching k_pipe_read() waiters.
  *
+ * @testid{TSPEC-POLL-028}
+ * @draft
  * @see k_poll(), k_pipe_close()
  */
 ZTEST(poll_api_1cpu, test_poll_pipe_close_wakes)

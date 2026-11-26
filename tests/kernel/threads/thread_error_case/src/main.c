@@ -448,6 +448,8 @@ ZTEST_USER(thread_error_case, test_thread_create_stack_size_overflow)
  * Expected result:
  * - The call raises the expected fatal error and never returns.
  *
+ * @testid{TSPEC-THREADS-087}
+ * @draft
  * @see k_thread_create()
  */
 ZTEST(thread_error_case, test_thread_reuse_active_thread_id)

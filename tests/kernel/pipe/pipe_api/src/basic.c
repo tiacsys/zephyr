@@ -381,6 +381,8 @@ ZTEST(k_pipe_basic, test_pipe_close)
  * Expected result:
  * - Both calls return -EOVERFLOW and the pipe is still empty.
  *
+ * @testid{TSPEC-PIPE-019}
+ * @draft
  * @see k_pipe_read()
  * @see k_pipe_write()
  */
@@ -423,6 +425,8 @@ K_PIPE_DEFINE(timeout_pipe, 16, 4);
  * Expected result:
  * - The timed write returns -EAGAIN after at least 100 ms.
  *
+ * @testid{TSPEC-PIPE-020}
+ * @draft
  * @see k_pipe_write()
  * @verifies ZEP-SRS-32-11
  */
@@ -462,6 +466,8 @@ ZTEST(k_pipe_basic, test_pipe_write_timeout)
  * Expected result:
  * - The timed read returns -EAGAIN after at least 100 ms.
  *
+ * @testid{TSPEC-PIPE-021}
+ * @draft
  * @see k_pipe_read()
  * @verifies ZEP-SRS-32-12
  */

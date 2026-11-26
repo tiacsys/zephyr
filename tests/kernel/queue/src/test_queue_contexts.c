@@ -1123,6 +1123,8 @@ static void queue_append_list_poll_produce(void *p1, void *p2, void *p3)
  *
  * @ingroup tests_kernel_queue
  *
+ * @testid{TSPEC-QUEUE-009}
+ * @draft
  * @see k_queue_append_list(), k_queue_get(), k_poll()
  */
 ZTEST(queue_api_1cpu, test_queue_append_list_poll_wakeup)

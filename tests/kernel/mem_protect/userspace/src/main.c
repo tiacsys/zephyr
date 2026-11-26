@@ -1058,6 +1058,8 @@ static void never_run_entry(void *p1, void *p2, void *p3)
  * Expected result:
  * - Only the thread created with K_USER is reported as a user thread.
  *
+ * @testid{TSPEC-MEMPROT-189}
+ * @draft
  * @see k_thread_is_user_thread()
  */
 ZTEST(userspace, test_userspace_thread_is_user_thread)

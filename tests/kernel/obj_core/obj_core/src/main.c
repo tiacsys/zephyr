@@ -718,6 +718,9 @@ static int count_walk(uint32_t type_id, struct k_obj_core *obj_core)
  * @brief Verify re-initializing an object leaves it reported exactly once.
  *
  * @ingroup obj_core_tests
+ *
+ * @testid{TSPEC-OBJCORE-037}
+ * @draft
  * @verifies ZEP-SRS-35-8
  */
 ZTEST(obj_core, test_obj_core_reinit)
@@ -739,6 +742,9 @@ ZTEST(obj_core, test_obj_core_reinit)
  * @brief Verify an unregistered object disappears from iteration and can be registered again.
  *
  * @ingroup obj_core_tests
+ *
+ * @testid{TSPEC-OBJCORE-038}
+ * @draft
  * @verifies ZEP-SRS-35-2
  * @verifies ZEP-SRS-35-8
  */
@@ -786,6 +792,9 @@ static struct k_sem extra_sem;
  * @brief Verify registrations are refused and counted once the registry is full.
  *
  * @ingroup obj_core_tests
+ *
+ * @testid{TSPEC-OBJCORE-039}
+ * @draft
  * @verifies ZEP-SRS-35-11
  */
 ZTEST(obj_core, test_obj_core_registry_full)
@@ -849,6 +858,9 @@ static void work_handler(struct k_work *work)
  * @brief Verify objects in thread or interrupt stack storage are not registered.
  *
  * @ingroup obj_core_tests
+ *
+ * @testid{TSPEC-OBJCORE-040}
+ * @draft
  * @verifies ZEP-SRS-35-10
  */
 ZTEST(obj_core, test_obj_core_stack_storage)
@@ -907,6 +919,9 @@ static struct k_timer timer3;
  * @brief Verify object cleanup ends the object's registration.
  *
  * @ingroup obj_core_tests
+ *
+ * @testid{TSPEC-OBJCORE-041}
+ * @draft
  * @verifies ZEP-SRS-35-2
  */
 ZTEST(obj_core, test_obj_core_cleanup)
@@ -936,6 +951,9 @@ ZTEST(obj_core, test_obj_core_cleanup)
  * @brief Verify a freed dynamic kernel object stops being reported.
  *
  * @ingroup obj_core_tests
+ *
+ * @testid{TSPEC-OBJCORE-042}
+ * @draft
  * @verifies ZEP-SRS-35-13
  */
 ZTEST(obj_core, test_obj_core_object_free)
@@ -966,6 +984,9 @@ K_MEM_SLAB_DEFINE(slab3, ROUND_UP(sizeof(struct embedded), 8), 2, 8);
  * @brief Verify objects in memory released to an allocator stop being reported.
  *
  * @ingroup obj_core_tests
+ *
+ * @testid{TSPEC-OBJCORE-043}
+ * @draft
  * @verifies ZEP-SRS-35-12
  * @verifies ZEP-SRS-35-13
  */
@@ -1035,6 +1056,8 @@ ZTEST(obj_core, test_obj_core_walk_callback)
  * k_obj_type_find() walks the registered object types; an identifier no
  * type was registered with must produce no object type.
  *
+ * @testid{TSPEC-OBJCORE-044}
+ * @draft
  * @see k_obj_type_find()
  * @verifies ZEP-SRS-35-14
  */

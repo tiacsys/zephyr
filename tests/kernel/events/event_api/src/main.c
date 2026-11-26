@@ -741,6 +741,8 @@ ZTEST(events_api, test_event_reset_on_wait)
  * mask. When reset is true, events already tracked by the event object must
  * be cleared without reading the event object's internal fields.
  *
+ * @testid{TSPEC-EVENTS-012}
+ * @draft
  * @see k_event_wait(), k_event_wait_all(), k_event_wait_safe(),
  *      k_event_wait_all_safe(), k_event_test()
  */

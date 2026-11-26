@@ -377,6 +377,8 @@ ZTEST(demand_paging, test_unmap_anon_pages)
  * Expected result:
  * - No fault or assertion, and all data reads back intact.
  *
+ * @testid{TSPEC-MEMPROT-180}
+ * @draft
  * @see k_mem_map()
  * @see k_mem_unmap()
  */

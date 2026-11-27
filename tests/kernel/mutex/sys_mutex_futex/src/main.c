@@ -40,11 +40,24 @@ static ZTEST_BMEM SYS_MUTEX_DEFINE(mutex_recursive);
 static ZTEST_BMEM SYS_MUTEX_DEFINE(mutex_waiting);
 static ZTEST_BMEM SYS_MUTEX_DEFINE(mutex_contended);
 
-/*
- * Test recursive locking:
- * Locking an already locked mutex shall succeed, and unlocking should success
- * as many times as the mutex was locked earlier.
- * Unlocking after the last unlock should return -EINVAL.
+/**
+ * @brief Verify that the owner of a futex-based sys_mutex can lock it again and
+ * must unlock it as many times as it locked it.
+ *
+ * @details
+ * The test runs as a user thread when CONFIG_USERSPACE is set.
+ *
+ * Test steps:
+ * - Lock the mutex three times with K_NO_WAIT.
+ * - Unlock the mutex three times.
+ * - Unlock the mutex one more time.
+ *
+ * Expected result:
+ * - The three locks and the three unlocks return 0.
+ * - The last unlock returns -EINVAL, because the mutex is not locked.
+ *
+ * @see sys_mutex_lock()
+ * @see sys_mutex_unlock()
  */
 ZTEST_USER(mutex_futex, test_recursive)
 {
@@ -100,12 +113,31 @@ void thread_entry_other(void *p1, void *p2, void *p3)
 	}
 }
 
-/*
- * Test waiting on a locked mutex with another thread:
- * K_NO_WAIT shall return -EBUSY.
- * A timeout shall return -EAGAIN.
- * Unlocking a mutex locked by a different thread shall return -EPERM.
- * K_FOREVER shall wait until the mutex is unlocked and then succeed.
+/**
+ * @brief Verify the results of sys_mutex_lock() and sys_mutex_unlock() in a
+ * thread when another thread holds the futex-based sys_mutex.
+ *
+ * @details
+ * The test runs as a user thread when CONFIG_USERSPACE is set. The second
+ * thread is a user thread at priority 7.
+ *
+ * Test steps:
+ * - Lock the mutex in the test thread.
+ * - Start a second thread that locks the mutex with K_NO_WAIT. Join it.
+ * - Start a second thread that locks the mutex with a timeout of 10 ms. Join it.
+ * - Start a second thread that unlocks the mutex. Join it.
+ * - Start a second thread that locks the mutex with K_FOREVER and then unlocks
+ *   it. Unlock the mutex in the test thread. Join the second thread.
+ *
+ * Expected result:
+ * - The lock with K_NO_WAIT returns -EBUSY.
+ * - The lock with a timeout returns -EAGAIN.
+ * - The unlock by the thread that does not hold the mutex returns -EPERM.
+ * - The lock with K_FOREVER gets the mutex after the test thread unlocks it,
+ *   and the lock and the unlock that follows return 0.
+ *
+ * @see sys_mutex_lock()
+ * @see sys_mutex_unlock()
  */
 ZTEST_USER(mutex_futex, test_waiting)
 {
@@ -181,11 +213,28 @@ void thread_entry_contended(void *p1, void *p2, void *p3)
 	TC_PRINT("Thread %s contended mutex test exit\n", name);
 }
 
-/*
- * Test contested mutex path with multiple threads. Each tries locking and unlocking
- * in a loop. For the first few iterations threads wait before unlocking, so that the
- * others can queue up. For the remainder they just yield to try locking and unlocking
- * in quick succession.
+/**
+ * @brief Verify that threads that lock and unlock the same futex-based
+ * sys_mutex in a loop all get the mutex without an error.
+ *
+ * @details
+ * In the first iterations each thread sleeps while it holds the mutex, so the
+ * other threads wait on it. In the remaining iterations each thread yields
+ * while it holds the mutex, so lock and unlock follow each other quickly. The
+ * test runs as a user thread when CONFIG_USERSPACE is set.
+ *
+ * Test steps:
+ * - Start four user threads at priority 7. Each thread does 1000 iterations:
+ *   lock the mutex with K_FOREVER, sleep for 1 ms (first 20 iterations) or
+ *   yield (other iterations), unlock the mutex.
+ * - Join each thread with a timeout of 5 seconds.
+ *
+ * Expected result:
+ * - Each join returns 0.
+ * - No lock and no unlock returns an error.
+ *
+ * @see sys_mutex_lock()
+ * @see sys_mutex_unlock()
  */
 ZTEST_USER(mutex_futex, test_contended)
 {

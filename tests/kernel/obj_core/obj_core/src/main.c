@@ -391,6 +391,26 @@ ZTEST(obj_core, test_obj_core_stack)
 			     K_OBJ_CORE(&stack1), K_OBJ_CORE(&stack2));
 }
 
+/**
+ * @brief Verify queue objects are registered with the object core framework.
+ *
+ * @details
+ * Both a statically defined and a dynamically initialized queue are registered
+ * with the object core framework. Confirm the queue object type can be found
+ * and that walking it locates both objects.
+ *
+ * Test steps:
+ * - Initialize a queue dynamically with k_queue_init().
+ * - Find the queue object type and walk it (locked and unlocked) for both the
+ *   static and dynamic queues.
+ *
+ * Expected result:
+ * - Both the static and dynamic queue object cores are found.
+ *
+ * @see k_obj_type_find()
+ * @see k_obj_type_walk_locked()
+ * @see k_obj_type_walk_unlocked()
+ */
 ZTEST(obj_core, test_obj_core_queue)
 {
 	k_queue_init(&queue2);
@@ -767,6 +787,30 @@ static union {
 	struct k_mutex mutex;
 } reused_storage;
 
+/**
+ * @brief Verify that the object core registry drops the entry of an object
+ * when its memory holds a different object.
+ *
+ * @details
+ * An object whose memory is used again without k_obj_core_unlink() leaves an
+ * old entry in the registry. When a new object is initialized in that memory,
+ * a walk must not report the old object any more.
+ *
+ * Test steps:
+ * - Initialize a semaphore in a static union. Walk the semaphore type.
+ * - Clear the union with memset() and initialize a mutex in the same memory.
+ * - Walk the semaphore type and the mutex type.
+ * - Unlink the mutex.
+ *
+ * Expected result:
+ * - Before the reuse, the walk reports the semaphore once.
+ * - After the reuse, the walk of the semaphore type does not report the old
+ *   semaphore, but still reports the static semaphore sem1 once.
+ * - After the reuse, the walk of the mutex type reports the new mutex once.
+ *
+ * @see k_obj_type_walk_locked()
+ * @see k_obj_core_unlink()
+ */
 ZTEST(obj_core, test_obj_core_storage_reuse)
 {
 	/* An object discarded without being unregistered leaves a stale entry
@@ -1031,6 +1075,31 @@ static int free_in_walk_op(struct k_obj_core *obj_core, void *data)
 	return 0;
 }
 
+/**
+ * @brief Verify that a walk callback can free the memory of a registered object
+ * and unlink a registered object.
+ *
+ * @details
+ * k_obj_type_walk_locked() calls the callback with the registry lock held.
+ * Freeing memory that holds a registered object and k_obj_core_unlink() do not
+ * take the registry lock, so the callback can do both.
+ *
+ * Test steps:
+ * - Allocate a structure that holds a mutex with k_malloc(). Initialize the
+ *   mutex and the static mutex mutex2.
+ * - Walk the mutex type with k_obj_type_walk_locked(). The callback frees the
+ *   allocated structure when it finds its mutex, and unlinks mutex2 when it
+ *   finds mutex2.
+ * - Walk the mutex type again and count the mutexes.
+ *
+ * Expected result:
+ * - The walk with the callback returns.
+ * - The second walk does not report the freed mutex or mutex2.
+ * - The second walk reports the static mutex mutex1 once.
+ *
+ * @see k_obj_type_walk_locked()
+ * @see k_obj_core_unlink()
+ */
 ZTEST(obj_core, test_obj_core_walk_callback)
 {
 	struct embedded *obj = k_malloc(sizeof(*obj));

@@ -425,6 +425,34 @@ static void thread_poll_write(void *arg1, void *arg2, void *arg3)
 		      "Failed to write to the pipe");
 }
 
+/**
+ * @brief Verify that a direct transfer through a pipe without a buffer does not
+ * wake a thread that polls the pipe for data.
+ *
+ * @details
+ * A pipe without a buffer copies the data from the writer to a waiting reader.
+ * The data is never stored in the pipe, so a thread that polls for
+ * K_POLL_TYPE_PIPE_DATA_AVAILABLE must not wake up. The test is skipped when
+ * CONFIG_KERNEL_COHERENCE is set, because pipes without a buffer are not
+ * supported there.
+ *
+ * Test steps:
+ * - Initialize a pipe without a buffer and a poll event of the type
+ *   K_POLL_TYPE_PIPE_DATA_AVAILABLE on it.
+ * - Start a poller thread at cooperative priority 0. It calls k_poll() with a
+ *   timeout of 2 seconds.
+ * - Start a reader thread and a writer thread at cooperative priority 1. The
+ *   reader reads 16 bytes and the writer writes 16 bytes, both with K_FOREVER.
+ * - Join the three threads.
+ *
+ * Expected result:
+ * - k_poll() returns -EAGAIN (timeout).
+ * - The reader receives the data that the writer wrote.
+ *
+ * @see k_pipe_init()
+ * @see k_pipe_write()
+ * @see k_poll()
+ */
 ZTEST(k_pipe_concurrency, test_pipe_poll_direct_transfer)
 {
 	k_tid_t poll_tid;
@@ -461,6 +489,28 @@ ZTEST(k_pipe_concurrency, test_pipe_poll_direct_transfer)
 	zassert_mem_equal(input, output, sizeof(input), "Unexpected data received from pipe");
 }
 
+/**
+ * @brief Verify that a write into the buffer of a pipe wakes a thread that polls
+ * the pipe for data.
+ *
+ * @details
+ * When a write puts data into the buffer of a pipe, a thread that polls for
+ * K_POLL_TYPE_PIPE_DATA_AVAILABLE must wake up and see the state
+ * K_POLL_STATE_PIPE_DATA_AVAILABLE.
+ *
+ * Test steps:
+ * - Initialize a pipe with a 16-byte buffer and a poll event of the type
+ *   K_POLL_TYPE_PIPE_DATA_AVAILABLE on it.
+ * - Start a writer thread that writes 16 bytes with K_FOREVER.
+ * - Call k_poll() with a timeout of 2 seconds. Join the writer thread.
+ *
+ * Expected result:
+ * - k_poll() returns 0.
+ * - The state of the poll event is K_POLL_STATE_PIPE_DATA_AVAILABLE.
+ *
+ * @see k_pipe_write()
+ * @see k_poll()
+ */
 ZTEST(k_pipe_concurrency, test_pipe_poll_write_with_data)
 {
 	k_tid_t writer_tid;

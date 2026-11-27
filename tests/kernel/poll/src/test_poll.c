@@ -772,6 +772,24 @@ static void cancel_poll_waiter_thread(void *p1, void *p2, void *p3)
 	waiter->rc = k_poll(&waiter->event, 1, K_MSEC(CANCEL_POLL_TIMEOUT_MS));
 }
 
+/**
+ * @brief Verify that k_fifo_cancel_wait() wakes every thread that polls the
+ * FIFO.
+ *
+ * Test steps:
+ * - Initialize a FIFO.
+ * - Start two threads at preemptible priority 1. Each thread polls the FIFO for
+ *   K_POLL_TYPE_FIFO_DATA_AVAILABLE with a timeout of 2 seconds.
+ * - Sleep for 20 ms, so that both threads wait in k_poll().
+ * - Call k_fifo_cancel_wait(). Join the two threads.
+ *
+ * Expected result:
+ * - k_poll() returns -EINTR in both threads.
+ * - The state of both poll events is K_POLL_STATE_CANCELLED.
+ *
+ * @see k_fifo_cancel_wait()
+ * @see k_poll()
+ */
 ZTEST(poll_api, test_poll_cancel_wakes_every_waiter)
 {
 	k_fifo_init(&cancel_all_fifo);
@@ -816,6 +834,26 @@ static void cancel_work_poll_handler(struct k_work *work)
 	k_sem_give(&item->done);
 }
 
+/**
+ * @brief Verify that k_fifo_cancel_wait() submits every triggered work item
+ * that polls the FIFO.
+ *
+ * Test steps:
+ * - Initialize a FIFO.
+ * - Submit two triggered work items with k_work_poll_submit(). Each item polls
+ *   the FIFO for K_POLL_TYPE_FIFO_DATA_AVAILABLE with a timeout of 2 seconds.
+ *   The handler of each item records the poll result and gives a semaphore.
+ * - Call k_fifo_cancel_wait().
+ * - Take the semaphore of each item with a timeout of 3 seconds.
+ *
+ * Expected result:
+ * - The handler of each item runs before the timeout.
+ * - The poll result of each item is 0.
+ * - The state of each poll event is K_POLL_STATE_CANCELLED.
+ *
+ * @see k_fifo_cancel_wait()
+ * @see k_work_poll_submit()
+ */
 ZTEST(poll_api, test_poll_cancel_submits_every_work_poll)
 {
 	int rc[ARRAY_SIZE(cancel_work_polls)];

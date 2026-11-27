@@ -1028,9 +1028,25 @@ ZTEST(test_log_api, test_log_arg_evaluation)
 #undef TEST_MSG_0_PREFIX
 }
 
-/*
- * The hexdump string argument must be logged as given, even when the
- * caller's variable has the same name as the documented macro parameter.
+/**
+ * @brief Verify that LOG_HEXDUMP_INF() logs its string argument when the
+ * variable of the caller has the same name as the macro parameter.
+ *
+ * @details
+ * The string argument is the variable _str, the name of the macro parameter.
+ *
+ * Test steps:
+ * - Set up the frontend and the backend to expect one INF hexdump message with
+ *   the string "hexdump" and 4 data bytes.
+ * - Call LOG_HEXDUMP_INF() with the 4 data bytes and _str, which points to
+ *   "hexdump".
+ * - Process the log messages and validate them.
+ *
+ * Expected result:
+ * - The frontend and the backend receive the message with the string
+ *   "hexdump" and the 4 data bytes.
+ *
+ * @see LOG_HEXDUMP_INF()
  */
 ZTEST(test_log_api, test_log_hexdump_str_arg_name)
 {

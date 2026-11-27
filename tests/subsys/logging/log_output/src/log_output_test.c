@@ -240,10 +240,25 @@ ZTEST(test_log_output, test_ts_flag)
 	zassert_str_equal(exp_str, mock_buffer);
 }
 
-/* A raw timestamp with its top bit set prints as an unsigned number of the
- * timestamp's own width. With a format that did not match log_timestamp_t,
- * 64-bit targets that keep 32-bit values sign-extended in registers (RV64)
- * printed 2147483648 as 18446744071562067968.
+/**
+ * @brief Verify that a raw timestamp with its top bit set prints as an
+ * unsigned number of the width of log_timestamp_t.
+ *
+ * @details
+ * With a format that did not match log_timestamp_t, 64-bit targets that keep
+ * 32-bit values sign-extended in registers (RV64) printed 2147483648 as
+ * 18446744071562067968.
+ *
+ * Test steps:
+ * - Make a timestamp with only the top bit set: bit 63 when
+ *   CONFIG_LOG_TIMESTAMP_64BIT is set, else bit 31.
+ * - Process a message with this timestamp and LOG_OUTPUT_FLAG_TIMESTAMP.
+ *
+ * Expected result:
+ * - The output starts with "[09223372036854775808] " (64-bit) or
+ *   "[2147483648] " (32-bit).
+ *
+ * @see log_output_process()
  */
 ZTEST(test_log_output, test_ts_flag_high_bit)
 {
@@ -322,6 +337,28 @@ ZTEST(test_log_output, test_format_ts)
 	zassert_str_equal(exp_str, mock_buffer);
 }
 
+/**
+ * @brief Verify that a formatted 64-bit timestamp after the wrap of a 32-bit
+ * seconds counter is not truncated.
+ *
+ * @details
+ * The test checks only with CONFIG_LOG_TIMESTAMP_64BIT and the default or the
+ * Linux timestamp format. The date and ISO 8601 formats convert through time_t,
+ * which is 32-bit with some C libraries. With other configurations the test
+ * returns at once and checks nothing.
+ *
+ * Test steps:
+ * - Set the timestamp frequency to 1 MHz.
+ * - Process a message with the timestamp 2^32 + 1 seconds and the flags
+ *   LOG_OUTPUT_FLAG_TIMESTAMP and LOG_OUTPUT_FLAG_FORMAT_TIMESTAMP.
+ *
+ * Expected result:
+ * - The output starts with "[1193046:28:17.000,000] " (default format) or
+ *   "[4294967297.000000] " (CONFIG_LOG_OUTPUT_FORMAT_LINUX_TIMESTAMP).
+ *
+ * @see log_output_timestamp_freq_set()
+ * @see log_output_process()
+ */
 ZTEST(test_log_output, test_format_ts_64)
 {
 	if (!IS_ENABLED(CONFIG_LOG_TIMESTAMP_64BIT) ||

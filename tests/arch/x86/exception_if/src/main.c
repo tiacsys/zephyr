@@ -106,6 +106,35 @@ static void wait_for_timer(void)
 	}
 }
 
+/**
+ * @brief Verify that the x86_64 exception entry keeps interrupts locked when
+ * the interrupted thread had them locked.
+ *
+ * @details
+ * The fatal error handler of the test runs after z_fatal_error() has locked
+ * interrupts. So the test reads the interrupt flag (IF, bit 9 of RFLAGS) from
+ * the exception stack frame, and uses a pending timer interrupt to see if the
+ * entry enabled interrupts. The test runs with trap gates (without KPTI) and
+ * with KPTI.
+ *
+ * Test steps:
+ * - Start a cooperative thread at priority 7. It locks interrupts with
+ *   irq_lock(), starts a 20 ms timer, busy-waits for 60 ms so that the timer
+ *   interrupt is pending, and executes ud2 (invalid opcode).
+ * - In the fatal error handler, record RFLAGS from the exception stack frame
+ *   and the number of timer expiries.
+ * - After the thread ends, wait up to 100 ms for the timer expiry.
+ *
+ * Expected result:
+ * - The fatal error handler runs once.
+ * - IF is 0 in the saved RFLAGS.
+ * - The timer did not expire before the fatal error handler ran.
+ * - The timer expires once after the thread ends, so the interrupt was
+ *   pending.
+ *
+ * @see irq_lock()
+ * @see k_sys_fatal_error_handler()
+ */
 ZTEST(exception_irq_state, test_locked_irq_exception_keeps_irqs_locked)
 {
 	reset_state();
@@ -124,6 +153,26 @@ ZTEST(exception_irq_state, test_locked_irq_exception_keeps_irqs_locked)
 	zassert_equal(timer_fired, 1, "test timer did not expire");
 }
 
+/**
+ * @brief Verify that the saved interrupt flag shows interrupts enabled when the
+ * interrupted thread had them enabled.
+ *
+ * @details
+ * With KPTI, the exception entry must enable interrupts again itself, and only
+ * when the interrupted thread had them enabled. The test runs with trap gates
+ * (without KPTI) and with KPTI.
+ *
+ * Test steps:
+ * - Start a cooperative thread at priority 7 that executes ud2 (invalid
+ *   opcode) with interrupts enabled.
+ * - In the fatal error handler, record RFLAGS from the exception stack frame.
+ *
+ * Expected result:
+ * - The fatal error handler runs once.
+ * - IF (bit 9) is 1 in the saved RFLAGS.
+ *
+ * @see k_sys_fatal_error_handler()
+ */
 ZTEST(exception_irq_state, test_unlocked_irq_exception_policy)
 {
 	reset_state();

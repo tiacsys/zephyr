@@ -716,6 +716,26 @@ ZTEST(futex, test_futex_independent_wait_wake)
 	}
 }
 
+/**
+ * @brief Verify that a user thread can use any memory it can access as a
+ * futex.
+ *
+ * @details
+ * The futex is an atomic_t in the memory partition of the test, not a
+ * struct k_futex kernel object. Its value is 0.
+ *
+ * Test steps:
+ * - Call k_futex_wait() on the address with the expected value 0 and
+ *   K_NO_WAIT.
+ * - Call k_futex_wake() on the address with wake_all set to false.
+ *
+ * Expected result:
+ * - k_futex_wait() returns -ETIMEDOUT.
+ * - k_futex_wake() returns 0, because no thread waits.
+ *
+ * @see k_futex_wait()
+ * @see k_futex_wake()
+ */
 ZTEST_USER(futex, test_user_futex_any_address)
 {
 	int ret;

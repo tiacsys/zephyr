@@ -449,6 +449,8 @@ static void thread_poll_write(void *arg1, void *arg2, void *arg3)
  * - k_poll() returns -EAGAIN (timeout).
  * - The reader receives the data that the writer wrote.
  *
+ * @testid{TSPEC-PIPE-022}
+ * @draft
  * @see k_pipe_init()
  * @see k_pipe_write()
  * @see k_poll()
@@ -508,6 +510,8 @@ ZTEST(k_pipe_concurrency, test_pipe_poll_direct_transfer)
  * - k_poll() returns 0.
  * - The state of the poll event is K_POLL_STATE_PIPE_DATA_AVAILABLE.
  *
+ * @testid{TSPEC-PIPE-023}
+ * @draft
  * @see k_pipe_write()
  * @see k_poll()
  */

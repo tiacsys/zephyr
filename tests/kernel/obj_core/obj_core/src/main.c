@@ -407,6 +407,8 @@ ZTEST(obj_core, test_obj_core_stack)
  * Expected result:
  * - Both the static and dynamic queue object cores are found.
  *
+ * @testid{TSPEC-OBJCORE-045}
+ * @draft
  * @see k_obj_type_find()
  * @see k_obj_type_walk_locked()
  * @see k_obj_type_walk_unlocked()
@@ -808,6 +810,8 @@ static union {
  *   semaphore, but still reports the static semaphore sem1 once.
  * - After the reuse, the walk of the mutex type reports the new mutex once.
  *
+ * @testid{TSPEC-OBJCORE-046}
+ * @draft
  * @see k_obj_type_walk_locked()
  * @see k_obj_core_unlink()
  */
@@ -1097,6 +1101,8 @@ static int free_in_walk_op(struct k_obj_core *obj_core, void *data)
  * - The second walk does not report the freed mutex or mutex2.
  * - The second walk reports the static mutex mutex1 once.
  *
+ * @testid{TSPEC-OBJCORE-047}
+ * @draft
  * @see k_obj_type_walk_locked()
  * @see k_obj_core_unlink()
  */

@@ -733,6 +733,8 @@ ZTEST(futex, test_futex_independent_wait_wake)
  * - k_futex_wait() returns -ETIMEDOUT.
  * - k_futex_wake() returns 0, because no thread waits.
  *
+ * @testid{TSPEC-MEMPROT-192}
+ * @draft
  * @see k_futex_wait()
  * @see k_futex_wake()
  */

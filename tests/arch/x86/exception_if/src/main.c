@@ -132,6 +132,8 @@ static void wait_for_timer(void)
  * - The timer expires once after the thread ends, so the interrupt was
  *   pending.
  *
+ * @testid{TSPEC-ARCHX86-014}
+ * @draft
  * @see irq_lock()
  * @see k_sys_fatal_error_handler()
  */
@@ -171,6 +173,8 @@ ZTEST(exception_irq_state, test_locked_irq_exception_keeps_irqs_locked)
  * - The fatal error handler runs once.
  * - IF (bit 9) is 1 in the saved RFLAGS.
  *
+ * @testid{TSPEC-ARCHX86-015}
+ * @draft
  * @see k_sys_fatal_error_handler()
  */
 ZTEST(exception_irq_state, test_unlocked_irq_exception_policy)

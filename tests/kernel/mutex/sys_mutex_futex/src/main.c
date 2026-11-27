@@ -56,6 +56,8 @@ static ZTEST_BMEM SYS_MUTEX_DEFINE(mutex_contended);
  * - The three locks and the three unlocks return 0.
  * - The last unlock returns -EINVAL, because the mutex is not locked.
  *
+ * @testid{TSPEC-MUTEX-040}
+ * @draft
  * @see sys_mutex_lock()
  * @see sys_mutex_unlock()
  */
@@ -136,6 +138,8 @@ void thread_entry_other(void *p1, void *p2, void *p3)
  * - The lock with K_FOREVER gets the mutex after the test thread unlocks it,
  *   and the lock and the unlock that follows return 0.
  *
+ * @testid{TSPEC-MUTEX-041}
+ * @draft
  * @see sys_mutex_lock()
  * @see sys_mutex_unlock()
  */
@@ -233,6 +237,8 @@ void thread_entry_contended(void *p1, void *p2, void *p3)
  * - Each join returns 0.
  * - No lock and no unlock returns an error.
  *
+ * @testid{TSPEC-MUTEX-042}
+ * @draft
  * @see sys_mutex_lock()
  * @see sys_mutex_unlock()
  */

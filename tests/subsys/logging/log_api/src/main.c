@@ -1046,6 +1046,8 @@ ZTEST(test_log_api, test_log_arg_evaluation)
  * - The frontend and the backend receive the message with the string
  *   "hexdump" and the 4 data bytes.
  *
+ * @testid{TSPEC-LOGGING-100}
+ * @draft
  * @see LOG_HEXDUMP_INF()
  */
 ZTEST(test_log_api, test_log_hexdump_str_arg_name)

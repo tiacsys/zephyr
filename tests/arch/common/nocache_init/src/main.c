@@ -25,6 +25,8 @@
  * - The first variable is 0x12345678.
  * - The second variable is 0.
  *
+ * @testid{TSPEC-ARCHCOMMON-067}
+ * @draft
  * @see __nocache_load
  * @see __nocache
  */

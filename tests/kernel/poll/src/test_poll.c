@@ -787,6 +787,8 @@ static void cancel_poll_waiter_thread(void *p1, void *p2, void *p3)
  * - k_poll() returns -EINTR in both threads.
  * - The state of both poll events is K_POLL_STATE_CANCELLED.
  *
+ * @testid{TSPEC-POLL-029}
+ * @draft
  * @see k_fifo_cancel_wait()
  * @see k_poll()
  */
@@ -851,6 +853,8 @@ static void cancel_work_poll_handler(struct k_work *work)
  * - The poll result of each item is 0.
  * - The state of each poll event is K_POLL_STATE_CANCELLED.
  *
+ * @testid{TSPEC-POLL-030}
+ * @draft
  * @see k_fifo_cancel_wait()
  * @see k_work_poll_submit()
  */

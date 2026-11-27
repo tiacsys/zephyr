@@ -258,6 +258,8 @@ ZTEST(test_log_output, test_ts_flag)
  * - The output starts with "[09223372036854775808] " (64-bit) or
  *   "[2147483648] " (32-bit).
  *
+ * @testid{TSPEC-LOGGING-101}
+ * @draft
  * @see log_output_process()
  */
 ZTEST(test_log_output, test_ts_flag_high_bit)
@@ -356,6 +358,8 @@ ZTEST(test_log_output, test_format_ts)
  * - The output starts with "[1193046:28:17.000,000] " (default format) or
  *   "[4294967297.000000] " (CONFIG_LOG_OUTPUT_FORMAT_LINUX_TIMESTAMP).
  *
+ * @testid{TSPEC-LOGGING-102}
+ * @draft
  * @see log_output_timestamp_freq_set()
  * @see log_output_process()
  */

@@ -914,9 +914,10 @@ ZTEST(mutex_api_1cpu, test_chain_walk_hop_cap_truncates)
  * @brief Verify held_mutexes scan picks the true max across 2+ live entries
  *
  * T_owner holds mutex_a and mutex_b simultaneously with two DIFFERENT
- * priority waiters pending at once (unlike test_multi_mutex_partial_unlock_
- * priority, which never has both waiters live at the same instant relative
- * to an unlock). Both waiters are added before either mutex is unlocked, so
+ * priority waiters pending at once (unlike
+ * test_multi_mutex_partial_unlock_priority, which never has both waiters
+ * live at the same instant relative to an unlock). Both waiters are added
+ * before either mutex is unlocked, so
  * held_mutexes_highest_waiter_prio() must scan both live entries and return
  * the correct maximum rather than whichever it happens to see first.
  *
